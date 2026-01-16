@@ -1162,18 +1162,10 @@
                         </div>
                         
                         <div class="form-group">
-                            <label for="postFile">Файл для скачивания (опционально)</label>
-                            <select id="postFile" class="form-control">
-                                <option value="">Без файла</option>
-                                <!-- Файлы будут загружены динамически -->
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="postFileUrl">Или прямая ссылка на файл (опционально)</label>
-                            <input type="url" id="postFileUrl" class="form-control" placeholder="https://example.com/file.zip">
+                            <label for="postFileUrl">Ссылка на файл для скачивания (обязательно для проектов) <span class="required">*</span></label>
+                            <input type="url" id="postFileUrl" class="form-control" placeholder="https://fex.net/ru/s/ваша_ссылка" required>
                             <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">
-                                Можно указать ссылку на внешний файл (Google Drive, Яндекс.Диск и т.д.)
+                                Используйте сервис FEX.NET для загрузки файлов
                             </div>
                         </div>
                         
@@ -1215,30 +1207,26 @@
                 </div>
             </div>
             
-            <!-- Управление файлами -->
+            <!-- Управление файлами (убрано - только внешние ссылки) -->
             <div class="admin-content" id="filesTab">
                 <div class="admin-section">
                     <h3 class="section-title">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        Загрузить файлы
+                        <i class="fas fa-link"></i>
+                        Внешние ссылки на файлы
                     </h3>
                     <div class="message" id="fileMessage"></div>
                     
-                    <div class="file-upload" id="fileDropZone">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <div class="upload-text">Перетащите файлы сюда или кликните для выбора</div>
-                        <div class="upload-hint">Максимальный размер файла: 50MB</div>
-                        <input type="file" id="fileInput" multiple style="display: none;">
-                    </div>
-                </div>
-                
-                <div class="admin-section">
-                    <h3 class="section-title">
-                        <i class="fas fa-folder-open"></i>
-                        Все файлы
-                    </h3>
-                    <div id="filesList">
-                        <!-- Список файлов будет загружен динамически -->
+                    <div style="text-align: center; padding: 30px;">
+                        <i class="fas fa-external-link-alt" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+                        <h3 style="color: white; margin-bottom: 15px;">Используются только внешние ссылки</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 20px;">
+                            Все файлы загружаются на внешние сервисы (FEX.NET)<br>
+                            В админ-панели можно указать прямую ссылку на скачивание
+                        </p>
+                        <a href="https://fex.net/ru/" target="_blank" class="submit-btn" style="background: var(--success);">
+                            <i class="fas fa-external-link-alt"></i>
+                            Перейти на FEX.NET
+                        </a>
                     </div>
                 </div>
             </div>
@@ -1296,7 +1284,7 @@
                 AppData.comments = data.comments || [];
                 AppData.downloads = data.downloads || 0;
             } else {
-                // Начальные данные
+                // Начальные данные с ВНЕШНИМИ ССЫЛКАМИ на FEX.NET
                 AppData.posts = [
                     {
                         id: 1,
@@ -1309,8 +1297,8 @@
                         description: "Всем привет с вами W1ndy! В этом видео я делал с помощью нейросетей концепт гугл динозаврика. А на этой странице вы можете самостоятельно скачать проект и протестировать!",
                         content: "Всем привет с вами <strong>W1ndy</strong>! В <strong>этом видео</strong> я делал с помощью нейросетей концепт гугл динозаврика. А на этой странице вы можете самостоятельно скачать проект и протестировать!",
                         neuralNetworks: ["Gemini", "Claude Opus 4.5"],
-                        fileId: 1,
-                        fileUrl: null,
+                        fileId: null,
+                        fileUrl: "https://fex.net/ru/s/ccvfcck", // ИЗМЕНЕНО
                         downloads: 245,
                         updateDate: "2026-01-09",
                         hasFile: true
@@ -1327,10 +1315,10 @@
                         content: "Hytale - это одна из самых ожидаемых ролевых игр с элементами песочницы, которая перевернула представление о жанре.",
                         neuralNetworks: ["GPT-4", "DeepL"],
                         fileId: null,
-                        fileUrl: null,
+                        fileUrl: "https://fex.net/ru/s/pok6mvo", // ИЗМЕНЕНО
                         downloads: 0,
                         updateDate: null,
-                        hasFile: false
+                        hasFile: true
                     },
                     {
                         id: 3,
@@ -1344,7 +1332,7 @@
                         content: "Всем привет с вами W1ndy! В этом видео я делал с помощью нейросетей сайт с открытием кейсов кс 2.",
                         neuralNetworks: ["GPT-4", "DALL-E"],
                         fileId: null,
-                        fileUrl: "https://fex.net/ru/s/oszay9b",
+                        fileUrl: "https://fex.net/ru/s/oszay9b", // ИЗМЕНЕНО
                         downloads: 150,
                         updateDate: null,
                         hasFile: true
@@ -1368,36 +1356,15 @@
                     }
                 ];
                 
-                AppData.files = [
-                    {
-                        id: 1,
-                        name: "google_dinosaur_concept.zip",
-                        size: "25.4 MB",
-                        type: "zip",
-                        uploadDate: "2026-01-09",
-                        downloads: 245,
-                        blobUrl: null
-                    }
-                ];
+                // Файлы больше не хранятся локально, только внешние ссылки
+                AppData.files = [];
                 
                 AppData.downloads = 395;
                 
                 saveData();
             }
             
-            initializeFileBlobs();
-        }
-
-        // Инициализация Blob URL для файлов
-        function initializeFileBlobs() {
-            AppData.files.forEach(file => {
-                if (!file.blobUrl) {
-                    const content = `Это демо-файл "${file.name}".\n\nСодержимое сгенерировано для примера.\nРазмер: ${file.size}\n\nСкачано: ${file.downloads} раз`;
-                    const blob = new Blob([content], { type: 'application/zip' });
-                    file.blobUrl = URL.createObjectURL(blob);
-                    saveData();
-                }
-            });
+            // Инициализация Blob URL больше не нужна
         }
 
         // Сохранение данных
@@ -1427,27 +1394,21 @@
                 postElement.dataset.id = post.id;
                 
                 const formattedDate = formatDate(post.date);
-                const hasFile = post.fileId || post.fileUrl;
+                const hasFile = post.fileUrl; // Проверяем только внешние ссылки
                 
                 let downloadUrl = '#';
                 let fileName = 'Файл проекта';
                 
-                if (post.fileId) {
-                    const fileInfo = AppData.files.find(f => f.id === post.fileId);
-                    if (fileInfo) {
-                        downloadUrl = fileInfo.blobUrl;
-                        fileName = fileInfo.name;
-                    }
-                } else if (post.fileUrl) {
+                if (post.fileUrl) {
                     downloadUrl = post.fileUrl;
-                    fileName = post.fileUrl.split('/').pop() || 'Файл проекта';
+                    fileName = `Скачать с FEX.NET`;
                 }
                 
                 postElement.innerHTML = `
                     ${hasFile ? `
                         <div class="file-badge">
-                            <i class="fas fa-file-archive"></i>
-                            Есть файл
+                            <i class="fas fa-external-link-alt"></i>
+                            Есть ссылка
                         </div>
                     ` : ''}
                     
@@ -1478,7 +1439,7 @@
                             ${hasFile ? `
                                 <a href="${downloadUrl}" 
                                    class="download-post-btn" 
-                                   download="${fileName}"
+                                   target="_blank"
                                    onclick="trackDownloadFromCard(${post.id}, event)">
                                     <i class="fas fa-download"></i>
                                     Скачать
@@ -1497,45 +1458,23 @@
             });
         }
 
-        // Отслеживание скачивания с карточки
+        // Отслеживание скачивания с карточки (теперь открывает внешнюю ссылку)
         function trackDownloadFromCard(postId, event) {
             event.preventDefault();
             
             const post = AppData.posts.find(p => p.id === parseInt(postId));
             if (!post) return;
             
-            let downloadUrl = '#';
-            let fileName = 'file.zip';
-            
-            if (post.fileId) {
-                const file = AppData.files.find(f => f.id === post.fileId);
-                if (file) {
-                    downloadUrl = file.blobUrl;
-                    fileName = file.name;
-                    file.downloads++;
-                }
-            } else if (post.fileUrl) {
-                downloadUrl = post.fileUrl;
-                fileName = post.fileUrl.split('/').pop() || 'file.zip';
-            }
-            
             post.downloads++;
             AppData.downloads++;
             saveData();
             
+            // Открываем внешнюю ссылку в новой вкладке
+            window.open(post.fileUrl, '_blank');
+            
             setTimeout(() => {
                 renderHomePage();
             }, 100);
-            
-            const link = document.createElement('a');
-            link.href = downloadUrl;
-            link.download = fileName;
-            link.style.display = 'none';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            
-            alert(`Начинается скачивание файла "${fileName}"`);
         }
 
         // Отображение детальной страницы
@@ -1549,26 +1488,13 @@
             
             const formattedDate = formatDate(post.date);
             const updateDate = post.updateDate ? formatDate(post.updateDate) : null;
-            const hasFile = post.fileId || post.fileUrl;
+            const hasFile = post.fileUrl;
             
             let downloadSection = '';
             if (hasFile) {
-                let downloadUrl = '';
-                let fileName = '';
-                let fileSize = '';
-                
-                if (post.fileId) {
-                    const file = AppData.files.find(f => f.id === post.fileId);
-                    if (file) {
-                        downloadUrl = file.blobUrl;
-                        fileName = file.name;
-                        fileSize = file.size;
-                    }
-                } else if (post.fileUrl) {
-                    downloadUrl = post.fileUrl;
-                    fileName = post.fileUrl.split('/').pop();
-                    fileSize = 'Внешний файл';
-                }
+                let downloadUrl = post.fileUrl;
+                let fileName = 'Файл с FEX.NET';
+                let fileSize = 'Внешний файл';
                 
                 downloadSection = `
                     <div style="background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(139, 92, 246, 0.1)); border-radius: 16px; padding: 30px; margin: 30px 0; text-align: center;">
@@ -1576,15 +1502,14 @@
                             <i class="fas fa-download"></i> Скачать проект
                         </h3>
                         <a href="${downloadUrl}" 
+                           target="_blank"
                            style="display: inline-flex; align-items: center; gap: 12px; background: linear-gradient(90deg, var(--success), #059669); color: white; text-decoration: none; padding: 15px 30px; border-radius: 10px; font-weight: 600; font-size: 1.1rem; margin-bottom: 15px;"
-                           download="${fileName}"
                            onclick="trackDownloadFromDetail(${post.id})">
-                            <i class="fas fa-download"></i>
-                            Скачать файл проекта
+                            <i class="fas fa-external-link-alt"></i>
+                            Скачать с FEX.NET
                         </a>
                         <div style="color: var(--text-muted); margin-top: 10px;">
-                            <div>Файл: ${fileName}</div>
-                            <div>Размер: ${fileSize}</div>
+                            <div>Файл доступен по ссылке выше</div>
                             <div>Скачиваний: ${post.downloads}</div>
                         </div>
                     </div>
@@ -1645,10 +1570,11 @@
                         </div>
                         
                         <div style="background: rgba(30, 41, 59, 0.5); border-radius: 12px; padding: 25px; margin: 25px 0; border-left: 4px solid var(--secondary);">
-                            <h3 style="color: white; margin-bottom: 15px; font-size: 1.3rem;">Как запустить проект</h3>
+                            <h3 style="color: white; margin-bottom: 15px; font-size: 1.3rem;">Как скачать и запустить проект</h3>
                             <ol style="padding-left: 20px; font-size: 1.05rem;">
-                                <li style="margin-bottom: 10px; color: var(--text);"><strong style="color: var(--accent);">Скачайте и разархивируйте</strong> файл проекта</li>
-                                <li style="margin-bottom: 10px; color: var(--text);"><strong style="color: var(--accent);">Откройте файл</strong> в любом браузере</li>
+                                <li style="margin-bottom: 10px; color: var(--text);"><strong style="color: var(--accent);">Нажмите кнопку "Скачать с FEX.NET"</strong> выше</li>
+                                <li style="margin-bottom: 10px; color: var(--text);"><strong style="color: var(--accent);">Скачайте файл</strong> с сервиса FEX.NET</li>
+                                <li style="margin-bottom: 10px; color: var(--text);"><strong style="color: var(--accent);">Разархивируйте и откройте</strong> файл в любом браузере</li>
                                 <li style="color: var(--text);"><strong style="color: var(--accent);">Изучите код</strong> в редакторе кода</li>
                             </ol>
                         </div>
@@ -1708,14 +1634,6 @@
             
             post.downloads++;
             AppData.downloads++;
-            
-            if (post.fileId) {
-                const file = AppData.files.find(f => f.id === post.fileId);
-                if (file) {
-                    file.downloads++;
-                }
-            }
-            
             saveData();
             
             setTimeout(() => {
@@ -1807,9 +1725,6 @@
             
             if (tabName === 'posts') {
                 loadPostsTable();
-                loadFileSelect();
-            } else if (tabName === 'files') {
-                loadFilesList();
             } else if (tabName === 'comments') {
                 loadCommentsTable();
             }
@@ -1818,7 +1733,7 @@
         // Обновление статистики
         function updateStats() {
             document.getElementById('totalPosts').textContent = AppData.posts.length;
-            document.getElementById('totalFiles').textContent = AppData.files.length;
+            document.getElementById('totalFiles').textContent = AppData.posts.filter(p => p.fileUrl).length;
             document.getElementById('totalComments').textContent = AppData.comments.length;
             document.getElementById('totalDownloads').textContent = AppData.downloads;
         }
@@ -1852,83 +1767,6 @@
                 `;
                 tableBody.appendChild(row);
             });
-        }
-
-        // Загрузка списка файлов для выбора
-        function loadFileSelect() {
-            const select = document.getElementById('postFile');
-            select.innerHTML = '<option value="">Без файла</option>';
-            
-            AppData.files.sort((a, b) => b.id - a.id).forEach(file => {
-                const option = document.createElement('option');
-                option.value = file.id;
-                option.textContent = `${file.name} (${file.size})`;
-                select.appendChild(option);
-            });
-        }
-
-        // Загрузка списка файлов
-        function loadFilesList() {
-            const filesList = document.getElementById('filesList');
-            filesList.innerHTML = '';
-            
-            if (AppData.files.length === 0) {
-                filesList.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-folder-open"></i>
-                        <p>Нет загруженных файлов</p>
-                    </div>
-                `;
-                return;
-            }
-            
-            AppData.files.sort((a, b) => b.id - a.id).forEach(file => {
-                const fileItem = document.createElement('div');
-                fileItem.className = 'file-item';
-                fileItem.innerHTML = `
-                    <div class="file-info">
-                        <div class="file-icon">
-                            <i class="fas fa-file-${file.type === 'zip' ? 'archive' : 'download'}"></i>
-                        </div>
-                        <div class="file-details">
-                            <div class="file-name">${file.name}</div>
-                            <div class="file-size">${file.size} • Загружено: ${formatDate(file.uploadDate)} • Скачиваний: ${file.downloads}</div>
-                        </div>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="btn-icon btn-view" onclick="downloadFileDirect(${file.id})" title="Скачать">
-                            <i class="fas fa-download"></i>
-                        </button>
-                        <button class="btn-icon btn-delete" onclick="deleteFile(${file.id})" title="Удалить файл">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </div>
-                `;
-                filesList.appendChild(fileItem);
-            });
-        }
-
-        // Прямое скачивание файла из админ-панели
-        function downloadFileDirect(fileId) {
-            const file = AppData.files.find(f => f.id === fileId);
-            if (!file) return;
-            
-            if (file.blobUrl) {
-                const link = document.createElement('a');
-                link.href = file.blobUrl;
-                link.download = file.name;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                
-                file.downloads++;
-                AppData.downloads++;
-                saveData();
-                loadFilesList();
-                updateStats();
-            } else if (file.externalUrl) {
-                window.open(file.externalUrl, '_blank');
-            }
         }
 
         // Загрузка таблицы комментариев
@@ -1982,7 +1820,6 @@
             const neural1 = document.getElementById('postNeural1').value.trim();
             const neural2 = document.getElementById('postNeural2').value.trim();
             const tags = document.getElementById('postTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
-            const fileId = document.getElementById('postFile').value ? parseInt(document.getElementById('postFile').value) : null;
             const fileUrl = document.getElementById('postFileUrl').value.trim() || null;
             
             if (!title || !category || !description || !content) {
@@ -2005,11 +1842,11 @@
                 description: description,
                 content: content,
                 neuralNetworks: neuralNetworks,
-                fileId: fileId,
+                fileId: null,
                 fileUrl: fileUrl,
                 downloads: 0,
                 updateDate: null,
-                hasFile: !!(fileId || fileUrl)
+                hasFile: !!fileUrl
             };
             
             AppData.posts.push(newPost);
@@ -2061,7 +1898,6 @@
             document.getElementById('postNeural1').value = post.neuralNetworks[0] || '';
             document.getElementById('postNeural2').value = post.neuralNetworks[1] || '';
             document.getElementById('postTags').value = post.tags.join(', ');
-            document.getElementById('postFile').value = post.fileId || '';
             document.getElementById('postFileUrl').value = post.fileUrl || '';
             
             const form = document.getElementById('addPostForm');
@@ -2094,7 +1930,6 @@
             const neural1 = document.getElementById('postNeural1').value.trim();
             const neural2 = document.getElementById('postNeural2').value.trim();
             const tags = document.getElementById('postTags').value.split(',').map(tag => tag.trim()).filter(tag => tag);
-            const fileId = document.getElementById('postFile').value ? parseInt(document.getElementById('postFile').value) : null;
             const fileUrl = document.getElementById('postFileUrl').value.trim() || null;
             
             if (!title || !category || !description || !content) {
@@ -2117,9 +1952,9 @@
                 description: description,
                 content: content,
                 neuralNetworks: neuralNetworks,
-                fileId: fileId,
+                fileId: null,
                 fileUrl: fileUrl,
-                hasFile: !!(fileId || fileUrl),
+                hasFile: !!fileUrl,
                 updateDate: new Date().toISOString().split('T')[0]
             };
             
@@ -2158,31 +1993,6 @@
             showMessage('postMessage', 'Пост успешно удален!', 'success');
         }
 
-        // Удаление файла
-        function deleteFile(fileId) {
-            if (!confirm('Вы уверены, что хотите удалить этот файл?')) return;
-            
-            const postUsingFile = AppData.posts.find(p => p.fileId === fileId);
-            if (postUsingFile) {
-                showMessage('fileMessage', `Файл используется в посте "${postUsingFile.title}". Сначала удалите связь с постом.`, 'error');
-                return;
-            }
-            
-            const file = AppData.files.find(f => f.id === fileId);
-            if (file && file.blobUrl) {
-                URL.revokeObjectURL(file.blobUrl);
-            }
-            
-            AppData.files = AppData.files.filter(f => f.id !== fileId);
-            saveData();
-            
-            loadFilesList();
-            loadFileSelect();
-            updateStats();
-            
-            showMessage('fileMessage', 'Файл успешно удален!', 'success');
-        }
-
         // Удаление комментария
         function deleteComment(commentId) {
             if (!confirm('Вы уверены, что хотите удалить этот комментарий?')) return;
@@ -2194,60 +2004,9 @@
             updateStats();
         }
 
-        // Загрузка файлов
-        function uploadFiles() {
-            const fileInput = document.getElementById('fileInput');
-            const files = fileInput.files;
-            
-            if (files.length === 0) {
-                showMessage('fileMessage', 'Выберите файлы для загрузки', 'error');
-                return;
-            }
-            
-            for (let i = 0; i < files.length; i++) {
-                const file = files[i];
-                
-                if (file.size > 50 * 1024 * 1024) {
-                    showMessage('fileMessage', `Файл "${file.name}" слишком большой (макс. 50MB)`, 'error');
-                    continue;
-                }
-                
-                const fileId = AppData.files.length > 0 ? Math.max(...AppData.files.map(f => f.id)) + 1 : 1;
-                const fileSize = file.size > 1024 * 1024 
-                    ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` 
-                    : `${Math.round(file.size / 1024)} KB`;
-                
-                const blobUrl = URL.createObjectURL(file);
-                
-                const newFile = {
-                    id: fileId,
-                    name: file.name,
-                    size: fileSize,
-                    type: file.name.split('.').pop().toLowerCase(),
-                    uploadDate: new Date().toISOString().split('T')[0],
-                    downloads: 0,
-                    blobUrl: blobUrl,
-                    externalUrl: null
-                };
-                
-                AppData.files.push(newFile);
-            }
-            
-            saveData();
-            
-            loadFilesList();
-            loadFileSelect();
-            updateStats();
-            
-            fileInput.value = '';
-            
-            showMessage('fileMessage', `Загружено ${files.length} файл(ов)`, 'success');
-        }
-
         // Обновление данных админ-панели
         function updateAdminData() {
             updateStats();
-            loadFileSelect();
         }
 
         // Открытие админ-панели
@@ -2328,44 +2087,16 @@
                 document.getElementById('addPostForm').scrollIntoView({ behavior: 'smooth' });
             });
             
+            // Убрана загрузка файлов, оставляем только переход к постам
             document.getElementById('quickUploadFile').addEventListener('click', function() {
-                switchAdminTab('files');
-                document.getElementById('fileDropZone').scrollIntoView({ behavior: 'smooth' });
+                switchAdminTab('posts');
+                document.getElementById('addPostForm').scrollIntoView({ behavior: 'smooth' });
             });
             
             document.getElementById('quickViewSite').addEventListener('click', function() {
                 closeAdminPanel();
                 showHomePage();
             });
-            
-            const fileDropZone = document.getElementById('fileDropZone');
-            const fileInput = document.getElementById('fileInput');
-            
-            fileDropZone.addEventListener('click', function() {
-                fileInput.click();
-            });
-            
-            fileDropZone.addEventListener('dragover', function(e) {
-                e.preventDefault();
-                this.style.borderColor = 'var(--primary)';
-                this.style.background = 'rgba(14, 165, 233, 0.1)';
-            });
-            
-            fileDropZone.addEventListener('dragleave', function() {
-                this.style.borderColor = 'var(--border)';
-                this.style.background = '';
-            });
-            
-            fileDropZone.addEventListener('drop', function(e) {
-                e.preventDefault();
-                this.style.borderColor = 'var(--border)';
-                this.style.background = '';
-                
-                fileInput.files = e.dataTransfer.files;
-                uploadFiles();
-            });
-            
-            fileInput.addEventListener('change', uploadFiles);
             
             document.addEventListener('keydown', function(e) {
                 if (e.key === 'Escape') {
@@ -2388,5 +2119,4 @@
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
-
 </html>
